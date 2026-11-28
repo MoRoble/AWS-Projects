@@ -4,7 +4,7 @@ A production-style web platform on AWS, built phase by phase: first by hand in t
 
 > Built as a self-directed, competency-driven engineering project—progressing from foundational console builds to automated, production-style Infrastructure as Code. Region: **eu-north-1 (Stockholm)** · Domain: **arday.cloud**
 
-![Architecture overview](docs/diagrams/00-overview.svg)
+![Architecture overview](arday-overview-arch.drawio.svg)
 
 ### What it does
 - Serves a Flask web app on **arday.cloud** (EC2 Auto Scaling) and **app.arday.cloud** (ECS Fargate) behind one HTTPS Application Load Balancer
@@ -35,14 +35,14 @@ docs/diagrams/    Architecture diagrams (.drawio sources in src/)
 ---
 
 ### Phase 1 · Networking
-![Network](docs/diagrams/01-network.png)
+![Network](Network-model-arday.png)
 
 - VPC `10.0.0.0/16` across **3 Availability Zones**, with three subnet tiers: public, private app, private DB
 - One NAT gateway for outbound traffic from private subnets; an S3 gateway endpoint keeps S3 traffic inside AWS
 - **Why:** nothing except the load balancer is reachable from the internet
 
 ### Phase 2 · Security: security groups, IAM & encryption
-![Security groups](docs/diagrams/02-security-groups.png)
+![Security groups](arday-Security-Group.drawio.svg)
 ![IAM & encryption](docs/diagrams/03-iam-encryption.png)
 
 - Security groups chained `alb-sg → ec2-app-sg / ecs-tasks-sg → rds-sg`: each tier only accepts traffic from the tier in front of it
@@ -50,7 +50,7 @@ docs/diagrams/    Architecture diagrams (.drawio sources in src/)
 - One **KMS customer-managed key** (rotation on) encrypts RDS, EBS, S3 and the DB secret
 
 ### Phase 3 · Compute & load balancing / Phase 5 · CDN & DNS
-![Request flow](docs/diagrams/04-request-flow.svg)
+![Request flow](Request-flow-arday.svg)
 
 1. Route 53 resolves `arday.cloud`, `app.arday.cloud`, `cdn.arday.cloud`
 2. **ALB :443** (ACM cert) routes by host header: default → EC2 Auto Scaling, `app.*` → ECS Fargate
@@ -60,7 +60,7 @@ docs/diagrams/    Architecture diagrams (.drawio sources in src/)
 - **Why two certificates?** The ALB needs a regional cert; CloudFront only accepts **us-east-1**
 
 ### Phase 4 · Data
-![Data tier](docs/diagrams/05-data.png)
+![Data tier](arday-data-tier-arday.drawio.svg)
 
 - RDS PostgreSQL 16 in private DB subnets, encrypted with the CMK and not publicly accessible
 - The master password is **created and rotated by RDS in Secrets Manager**; connection details are in SSM
