@@ -2,7 +2,7 @@
 
 A production-style web platform on AWS, built phase by phase: first by hand in the console, then fully in **Terraform**, and finally shipped by a **GitHub Actions → ECS Fargate** pipeline.
 
-> Built as a self-directed, competency-driven engineering project—progressing from foundational console builds to automated, production-style Infrastructure as Code. Region: **eu-north-1 (Stockholm)** · Domain: **arday.cloud**
+> Built as a self-directed, competency-driven engineering project, progressing from foundational console builds to automated, production-style Infrastructure as Code. Region: **eu-north-1 (Stockholm)** · Domain: **arday.cloud**
 
 ![Architecture overview](arday-overview-arch.drawio.svg)
 
