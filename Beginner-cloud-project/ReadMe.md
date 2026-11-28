@@ -101,7 +101,7 @@ Tear down: `terraform destroy` (the NAT gateway, ALB and RDS cost money while ru
 - Deep-dive to some of the phases (e.g., golden AMIs, step scaling, and path-based ALB routing)
 
 ### Credits & acknowledgements
-- **W.J. Pearce**: this project started from his *Ultimate Beginner Cloud Project* challenge. Thank you for putting it out there; I took it as the base and kept extending it.
+- **W.J. Pearce**: this project started from his *Ultimate Beginner Cloud Project* challenge. Thank you for putting it out there; I took it as the base and kept extending it. ([W.J. Substack page](https://substack.com/@wjpearce))
 - **Competency-driven approach**: Rather than treating each phase as a one-off tutorial, I structured the project around progressive cloud engineering measures clear capability benchmarks for each layer, testing my implementation against them, and refactoring wherever a gap showed up. That loop of *build → assess → refine* became a milestone in its own right.
 - **My classmate(s) at UEL**: many of the hardest problems (NAT vs endpoints, OIDC trust, ECS networking) were solved in discussion with them. Thank you for the debates and the debugging sessions.
 
