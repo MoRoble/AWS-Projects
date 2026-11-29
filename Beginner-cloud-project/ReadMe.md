@@ -4,7 +4,7 @@ A production-style web platform on AWS, built phase by phase: first by hand in t
 
 > Built as a self-directed, competency-driven engineering project, progressing from foundational console builds to automated, production-style Infrastructure as Code. Region: **eu-north-1 (Stockholm)** · Domain: **arday.cloud**
 
-![Architecture overview](arday-overview-arch.drawio.svg)
+![Architecture overview](diagrams/arday-overview-arch.svg)
 
 ### Why I built this
 
@@ -36,13 +36,13 @@ A production-style web platform on AWS, built phase by phase: first by hand in t
 app/              Flask app, Dockerfile, tests
 infrastructure/   Terraform root module (flat *.tf files per concern) + modules/
 .github/workflows CI/CD pipeline (ecs-deploy.yml)
-docs/diagrams/    Architecture diagrams (.drawio sources in src/)
+diagrams/         Architecture diagrams (.drawio sources in src/)
 ```
 
 ---
 
 ### Phase 1 · Networking
-![Network](Network-model-arday.png)
+![Network](diagrams/arday-Network-model.svg)
 
 - VPC `10.0.0.0/16` across **3 Availability Zones**, with three subnet tiers: public, private app, private DB
 - One NAT gateway for outbound traffic from private subnets; an S3 gateway endpoint keeps S3 traffic inside AWS
@@ -63,7 +63,7 @@ Only the ALB needs to be public, so nothing else gets a public IP: that shrinks 
 </details>
 
 ### Phase 2 · Security: security groups, IAM & encryption
-![Security groups](arday-Security-Group.drawio.svg)
+![Security groups](diagrams/arday-Security-Group.svg)
 ![IAM & encryption](docs/diagrams/03-iam-encryption.png)
 
 - Security groups chained `alb-sg → ec2-app-sg / ecs-tasks-sg → rds-sg`: each tier only accepts traffic from the tier in front of it
@@ -84,7 +84,7 @@ IAM roles hand out temporary credentials: an instance profile for EC2, task and 
 </details>
 
 ### Phase 3 · Compute & load balancing / Phase 5 · CDN & DNS
-![Request flow](Request-flow-arday.svg)
+![Request flow](diagrams/arday-Request-flow.svg)
 
 1. Route 53 resolves `arday.cloud`, `app.arday.cloud`, `cdn.arday.cloud`
 2. **ALB :443** (ACM cert) routes by host header: default → EC2 Auto Scaling, `app.*` → ECS Fargate
@@ -106,7 +106,7 @@ ACM certs are regional. The ALB needs one in its own region (eu-north-1). CloudF
 </details>
 
 ### Phase 4 · Data
-![Data tier](arday-data-tier-arday.drawio.svg)
+![Data tier](diagrams/arday-data-tier.svg)
 
 - RDS PostgreSQL 16 in private DB subnets, encrypted with the CMK and not publicly accessible
 - The master password is **created and rotated by RDS in Secrets Manager**; connection details are in SSM
@@ -155,7 +155,7 @@ User-facing symptoms rather than only causes:
 </details>
 
 ### Phase 7 · CI/CD
-![CI/CD](docs/diagrams/07-cicd.svg)
+![CI/CD](diagrams/arday-ci-cd.svg)
 
 `git push` → **pytest** → GitHub **OIDC** → temporary AWS credentials → Docker image to **ECR** (`:<git-sha>`) → new **task definition revision** → **rolling deploy** with circuit-breaker rollback.
 Terraform owns the infrastructure; the pipeline owns the task-definition revisions (`ignore_changes`).
